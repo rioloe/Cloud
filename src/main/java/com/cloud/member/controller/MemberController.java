@@ -17,7 +17,6 @@ public class MemberController {
 
     @PostMapping
     public ResponseEntity<MemberResponse> saveMember(@RequestBody MemberRequest request){
-        log.info("[API - LOG] POST /api/members 요청");
         MemberResponse response = new MemberResponse(
                 memberService.saveMember(request.getName(), request.getAge(), request.getMbti())
         );
@@ -26,7 +25,6 @@ public class MemberController {
 
     @GetMapping("/{id}")
     public ResponseEntity<MemberResponse> getMember(@PathVariable Long id){
-        log.info("[API - LOG] GET /api/members/{} 요청 ", id);
         MemberResponse response = new MemberResponse(memberService.getMember(id));
         return ResponseEntity.ok(response);
     }

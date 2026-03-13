@@ -7,6 +7,9 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
+
+import java.net.URL;
 
 @Slf4j
 @RestController
@@ -27,5 +30,19 @@ public class MemberController {
     public ResponseEntity<MemberResponse> getMember(@PathVariable Long id){
         MemberResponse response = new MemberResponse(memberService.getMember(id));
         return ResponseEntity.ok(response);
+    }
+
+    @PostMapping("/{id}/profile-image")
+    public ResponseEntity<Void> uploadProfileImage(
+            @PathVariable Long id,
+            @RequestParam("file") MultipartFile file) {
+        memberService.uploadProfileImage(id, file);
+        return ResponseEntity.ok().build();
+    }
+
+    @GetMapping("/{id}/profile-image")
+    public ResponseEntity<String> getProfileImageUrl(@PathVariable Long id) {
+        URL url = memberService.getProfileImageUrl(id);
+        return ResponseEntity.ok(url.toString());
     }
 }
